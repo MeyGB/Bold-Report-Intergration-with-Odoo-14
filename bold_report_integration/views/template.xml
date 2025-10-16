@@ -1,0 +1,55 @@
+<odoo>
+  <template id="custom_sales_report_template" name="Custom Sales Report">
+    <div style="display:grid;grid-template-columns:20% 80%;gap:20px;padding:20px;height:calc(100vh - 70px);box-sizing:border-box;">
+
+      <!-- LEFT: Groups + Reports -->
+      <div style="border:1px solid #ccc;padding:12px;overflow-y:auto;">
+        <h3 style="margin-top:0">Bold Report</h3>
+
+        <t t-if="groups">
+          <t t-foreach="groups" t-as="grp">
+            <div t-att-data-group-id="grp['group'].id" style="margin-bottom:12px;border:1px solid #e3e3e3;border-radius:6px;">
+              
+              <!-- Group header -->
+              <div class="br-group-toggle" t-att-data-group-id="grp['group'].id"
+                   style="padding:8px 10px;cursor:pointer;background:#f7f7f7;border-bottom:1px solid #e3e3e3;user-select:none;">
+                <strong><t t-esc="grp['group'].name"/></strong>
+                <span style="float:right;">▾</span>
+              </div>
+              
+              <!-- Group content -->
+              <div class="br-group-content" t-att-data-group-id="grp['group'].id" style="display:none;padding:8px 10px;">
+                <ul style="list-style:none;margin:0;padding:0;">
+                  <t t-foreach="grp['configs']" t-as="cfg">
+                    <li style="margin:4px 0;">
+                      <a href="#" class="br-report-item"
+                         t-att-data-title="cfg.title"
+                         t-att-data-url="cfg.report_url"
+                         style="display:block;padding:6px 8px;border-radius:4px;text-decoration:none;color:#333;">
+                        <span><t t-esc="cfg.title"/></span>
+                      </a>
+                    </li>
+                  </t>
+                  <t t-if="not grp['configs']">
+                    <li style="color:#888;">No reports in this group.</li>
+                  </t>
+                </ul>
+              </div>
+
+            </div>
+          </t>
+        </t>
+        <t t-if="not groups">
+          <p style="color:#888;">No groups found. Create Groups and Report Configs first.</p>
+        </t>
+      </div>
+
+      <!-- RIGHT: Preview -->
+      <div style="border:1px solid #ccc;padding:12px;height:100%;display:flex;flex-direction:column;min-height:0;"> 
+        <div id="main_server_report_viewer_backend"
+                style="flex:1;border:1px solid #ddd;min-height:0;"></div>  
+      </div>
+
+    </div>
+  </template>
+</odoo>

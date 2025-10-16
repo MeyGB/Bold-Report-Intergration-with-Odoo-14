@@ -1,0 +1,25 @@
+<odoo>
+  <template id="assets_backend" name="Custom Report Assets" inherit_id="web.assets_backend">
+    <xpath expr="." position="inside"> 
+
+      <!-- Custom JS -->
+      <script type="text/javascript" src="/bold_report_integration/static/src/js/custom_report.js"></script>
+
+      <!-- Custom CSS -->
+      <link rel="stylesheet" type="text/css" href="/bold_report_integration/static/src/css/custom_report.css"/>
+
+      <!-- Bold Reports CSS -->
+      <link rel="stylesheet" type="text/css"
+            href="https://cdn.boldreports.com/6.3.24/content/v2.0/tailwind-light/bold.report-viewer.min.css"/>
+
+      <!-- Bold Reports Scripts -->
+      <script type="text/javascript"
+              src="https://cdn.boldreports.com/6.3.24/scripts/v2.0/common/bold.reports.common.min.js"></script>
+      <script type="text/javascript"
+              src="https://cdn.boldreports.com/6.3.24/scripts/v2.0/common/bold.reports.widgets.min.js"></script>
+      <script type="text/javascript"
+              src="https://cdn.boldreports.com/6.3.24/scripts/v2.0/bold.report-viewer.min.js"></script>
+
+    </xpath>
+  </template>
+</odoo>
