@@ -1,0 +1,78 @@
+<odoo>
+    <!-- Actions first -->
+    <record id="action_bold_report_config" model="ir.actions.act_window">
+        <field name="name">Bold Report Configuration</field>
+        <field name="res_model">bold.report.config</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_bold_report_group" model="ir.actions.act_window">
+        <field name="name">Bold Report Groups</field>
+        <field name="res_model">bold.report.group</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_bold_report_settings" model="ir.actions.act_window">
+        <field name="name">Bold Report Server Settings</field>
+        <field name="res_model">bold.report.server.settings</field>
+        <field name="view_mode">tree,form</field>
+        <field name="target">current</field>
+    </record>
+
+    <record id="action_custom_sales_report" model="ir.actions.client">
+        <field name="name">Custom Sales Report</field>
+        <field name="tag">custom_sales_report_action</field>
+    </record>
+
+    <!-- Root menu under Settings -->
+    <menuitem id="menu_bold_report_root"
+              name="Bold Report"
+              parent="base.menu_administration"
+              sequence="100"/>
+
+
+    <menuitem id="menu_bold_report_server_title"
+              name="Server Report Config"
+              parent="menu_bold_report_root"
+              sequence="1"/>
+    <!-- Keep server settings separate under root -->
+    <menuitem id="menu_bold_report_settings"
+              name="Server Settings"
+              parent="menu_bold_report_server_title"
+              action="action_bold_report_settings"
+              sequence="20"/>
+
+    <!-- ❗ Title Menu (non-clickable) -->
+    <menuitem id="menu_bold_report_management_title"
+              name="Report Management"
+              parent="menu_bold_report_root"
+              sequence="1"/>
+
+    <!-- Child Menus under Title -->
+    <menuitem id="menu_bold_report_group"
+              name="Groups"
+              parent="menu_bold_report_management_title"
+              action="action_bold_report_group"
+              sequence="5"/>
+
+    <menuitem id="menu_bold_report_config"
+              name="Configuration"
+              parent="menu_bold_report_management_title"
+              action="action_bold_report_config"
+              sequence="10"/>
+
+
+ 
+        <!-- Title menu under Sales > Reporting -->
+    <menuitem id="menu_custom_reports_title"
+              name="Bold Report Intergration"
+              parent="sale.menu_sale_report"
+              sequence="25"/>
+
+    <!-- Custom Sales Report menu under the title -->
+    <menuitem id="menu_custom_sales_report"
+              name="Sale Report"
+              parent="menu_custom_reports_title"
+              action="action_custom_sales_report"
+              sequence="30"/>
+</odoo>

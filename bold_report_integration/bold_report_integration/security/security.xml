@@ -1,0 +1,28 @@
+<odoo>
+  <data noupdate="1">
+    <record id="group_bold_report_manager" model="res.groups">
+      <field name="name">Bold Report Manager</field>
+      <field name="category_id" ref="base.module_category_administration"/>
+    </record>
+
+    <!-- <record id="rule_bold_report_config_user" model="ir.rule">
+        <field name="name">Bold Report Config - user restriction</field>
+        <field name="model_id" ref="model_bold_report_config"/>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="domain_force">['|', ('allowed_user_ids', '=', False), ('allowed_user_ids', 'in', [user.id])]</field>
+    </record> -->
+    <record id="rule_bold_report_config_user" model="ir.rule">
+      <field name="name">Bold Report Config - access restriction</field>
+      <field name="model_id" ref="model_bold_report_config"/>
+      <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+      <field name="domain_force">
+        ['|',
+          ('allowed_user_ids', 'in', [user.id]),
+          ('allowed_group_ids', 'in', user.groups_id.ids)
+        ]
+      </field>
+    </record>
+
+
+  </data>
+</odoo>

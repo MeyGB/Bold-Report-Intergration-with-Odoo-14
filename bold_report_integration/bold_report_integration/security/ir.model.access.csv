@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id,perm_read,perm_write,perm_create,perm_unlink
+access_bold_report_config,bold.report.config,model_bold_report_config,,1,1,1,1
+access_bold_report_group,bold.report.group,model_bold_report_group,,1,1,1,1
+access_bold_report_server_settings,bold.report.server.setting,model_bold_report_server_settings,,1,1,1,1

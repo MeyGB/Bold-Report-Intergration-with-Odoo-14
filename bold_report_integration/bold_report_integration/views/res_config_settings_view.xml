@@ -1,0 +1,30 @@
+<odoo>
+    <!-- Tree view -->
+    <record id="view_bold_report_server_settings_tree" model="ir.ui.view">
+        <field name="name">bold.report.server.settings.tree</field>
+        <field name="model">bold.report.server.settings</field>
+        <field name="arch" type="xml">
+            <tree string="Bold Report Server Settings">
+                <field name="report_server_url"/>
+                <field name="report_service_url"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form view -->
+    <record id="view_bold_report_server_settings_form" model="ir.ui.view">
+        <field name="name">bold.report.server.settings.form</field>
+        <field name="model">bold.report.server.settings</field>
+        <field name="arch" type="xml">
+            <form string="Bold Report Server Settings">
+                <sheet>
+                    <group>
+                        <field name="report_server_url"/>
+                        <field name="report_service_url"/>
+                        <field name="report_server_token"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>
